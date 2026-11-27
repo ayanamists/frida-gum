@@ -4991,6 +4991,12 @@ GUMJS_DEFINE_CONSTRUCTOR (gumjs_native_callback_construct)
   JSValue val = JS_NULL;
   ffi_abi abi;
 
+#ifdef HAVE_OHOS
+  if (gum_process_get_code_signing_policy () == GUM_CODE_SIGNING_REQUIRED)
+    return _gum_quick_throw_literal (ctx,
+        "NativeCallback is not supported on OHOS when code signing is required");
+#endif
+
   if (!_gum_quick_args_parse (args, "FVA|s", &func, &rtype_value, &atypes_array,
       &abi_str))
     goto propagate_exception;

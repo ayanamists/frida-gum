@@ -403,7 +403,7 @@ static gpointer
 gum_create_module_handle (GumNativeModule * module,
                           gpointer user_data)
 {
-#if defined (HAVE_MUSL)
+#if defined (HAVE_MUSL) && !defined (HAVE_OHOS)
   struct link_map * cur;
 
   for (cur = dlopen (NULL, 0); cur != NULL; cur = cur->l_next)
@@ -435,6 +435,7 @@ gum_create_module_handle (GumNativeModule * module,
 
   return NULL;
 #else
+  /* OHOS uses opaque dlopen handles, even though its libc is based on musl. */
   return dlopen (module->path, RTLD_LAZY | RTLD_NOLOAD);
 #endif
 }

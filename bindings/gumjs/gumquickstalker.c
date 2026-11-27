@@ -533,6 +533,12 @@ GUMJS_DEFINE_FUNCTION (gumjs_stalker_follow)
   GumStalkerTransformer * transformer;
   GumEventSink * sink;
 
+#ifdef HAVE_OHOS
+  if (gum_process_get_code_signing_policy () == GUM_CODE_SIGNING_REQUIRED)
+    return _gum_quick_throw_literal (ctx,
+        "Stalker.follow is not supported on OHOS when code signing is required");
+#endif
+
   parent = gumjs_get_parent_module (core);
   stalker = _gum_quick_stalker_get (parent);
 
@@ -659,6 +665,12 @@ GUMJS_DEFINE_FUNCTION (gumjs_stalker_add_call_probe)
   GumCallProbeCallback callback_c;
   gpointer user_data;
   GumQuickCallProbe * probe;
+
+#ifdef HAVE_OHOS
+  if (gum_process_get_code_signing_policy () == GUM_CODE_SIGNING_REQUIRED)
+    return _gum_quick_throw_literal (ctx,
+        "Stalker.addCallProbe is not supported on OHOS when code signing is required");
+#endif
 
   parent = gumjs_get_parent_module (core);
   stalker = _gum_quick_stalker_get (parent);
